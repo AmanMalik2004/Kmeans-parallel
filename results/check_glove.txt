@@ -1,0 +1,5 @@
+results/glove_seq.bin: inertia=1.480229e+07  ARI=nan  sklearn_step_shift=1.18e-04
+results/glove_mpi.bin: inertia=1.480229e+07  ARI=nan  sklearn_step_shift=1.18e-04
+results/glove_hyb.bin: inertia=1.480229e+07  ARI=nan  sklearn_step_shift=1.18e-04
+max |results/glove_mpi.bin - results/glove_seq.bin| = 0.00e+00
+max |results/glove_hyb.bin - results/glove_seq.bin| = 0.00e+00

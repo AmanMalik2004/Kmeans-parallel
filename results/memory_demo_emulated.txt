@@ -1,0 +1,29 @@
+Each node limited to 1 GiB (memory and swap). Dataset: 10M x 50 float32 = 2,000,000,016 bytes (1907 MiB).
+
+== 1 node: 1 rank x 3 threads ==
+rank peak RSS: 1045864 KiB
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+mpirun detected that one or more processes exited with non-zero status, thus causing
+the job to be terminated. The first process to do so was:
+
+  Process name: [[20660,1],0]
+  Exit code:    137
+exit=137
+kn1 OOM kills during this run: 1
+
+== 4 nodes: 4 ranks x 3 threads (one rank per node) ==
+N=10000000 D=50 K=16  ranks=4  threads/rank=3
+iterations : 10
+init time  : 0.3831 s
+loop time  : 15.0232 s  (comm 0.1022 s)
+inertia    : 5.000235e+08
+rank peak RSS: 543420 KiB
+rank peak RSS: 503072 KiB
+rank peak RSS: 502856 KiB
+rank peak RSS: 502868 KiB
+exit=0
+kn1 OOM kills during this run: 0
+kn2 OOM kills during this run: 0
+kn3 OOM kills during this run: 0
+kn4 OOM kills during this run: 0

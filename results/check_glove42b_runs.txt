@@ -1,0 +1,18 @@
+$ ./kmeans_seq data/glove42b_300d.bin 16 10 0 1 results/g42_seq.bin
+N=1917495 D=300 K=16
+iterations : 10
+init time  : 0.8408 s
+loop time  : 57.4023 s
+inertia    : 4.487153e+07
+$ mpirun --oversubscribe --bind-to none -np 4 ./kmeans_mpi data/glove42b_300d.bin 16 10 0 1 results/g42_mpi.bin
+N=1917495 D=300 K=16  ranks=4
+iterations : 10
+init time  : 5.9824 s
+loop time  : 23.4752 s  (comm 0.4456 s)
+inertia    : 4.487153e+07
+$ env OMP_NUM_THREADS=7 mpirun --oversubscribe --bind-to none -np 2 ./kmeans_hybrid data/glove42b_300d.bin 16 10 0 1 results/g42_hyb.bin
+N=1917495 D=300 K=16  ranks=2  threads/rank=7
+iterations : 10
+init time  : 1.7409 s
+loop time  : 13.8182 s  (comm 0.0013 s)
+inertia    : 4.487153e+07

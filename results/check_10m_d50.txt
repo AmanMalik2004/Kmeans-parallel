@@ -1,0 +1,5 @@
+results/big_seq.bin: inertia=5.000235e+08  ARI=1.0000  sklearn_step_shift=5.05e-05
+results/big_mpi.bin: inertia=5.000235e+08  ARI=1.0000  sklearn_step_shift=5.05e-05
+results/big_hyb.bin: inertia=5.000235e+08  ARI=1.0000  sklearn_step_shift=5.05e-05
+max |results/big_mpi.bin - results/big_seq.bin| = 0.00e+00
+max |results/big_hyb.bin - results/big_seq.bin| = 0.00e+00

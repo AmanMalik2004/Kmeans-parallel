@@ -1,0 +1,5 @@
+results/cov_seq.bin: inertia=2.585847e+07  ARI=0.0986  sklearn_step_shift=3.31e-04
+results/cov_mpi.bin: inertia=2.585847e+07  ARI=0.0986  sklearn_step_shift=3.31e-04
+results/cov_hyb.bin: inertia=2.585847e+07  ARI=0.0986  sklearn_step_shift=3.31e-04
+max |results/cov_mpi.bin - results/cov_seq.bin| = 0.00e+00
+max |results/cov_hyb.bin - results/cov_seq.bin| = 0.00e+00

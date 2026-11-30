@@ -18,3 +18,6 @@ results/*.bin
 GAPS_GUIDE.md
 src/hello.cpp
 __pycache__/
+
+# emulated-cluster scratch output
+cluster/out/

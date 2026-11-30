@@ -1,0 +1,7 @@
+data/
+raw/
+results/
+report/
+cluster/out/
+*.zip
+.git/

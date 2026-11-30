@@ -1,0 +1,13 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  ms/call  ms/call  name    
+ 90.36      5.34     5.34 179200000     0.00     0.00  sq_dist
+  8.12      5.82     0.48                             main
+  1.02      5.88     0.06        1    60.00   155.36  kmeanspp_init
+  0.51      5.91     0.03                             _init
+  0.00      5.91     0.00       16     0.00     0.00  rng_next
+  0.00      5.91     0.00       15     0.00     0.00  rng_uniform
+  0.00      5.91     0.00        5     0.00     0.00  wall_time
+  0.00      5.91     0.00        1     0.00     0.00  read_header

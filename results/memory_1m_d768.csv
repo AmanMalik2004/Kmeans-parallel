@@ -1,0 +1,10 @@
+version,ranks,threads,total_rss_mib,max_rank_rss_mib,data_mib
+seq,1,1,2936,2936,2930
+mpi,2,1,3555,2071,2930
+mpi,4,1,3594,1339,2930
+mpi,7,1,3650,1025,2930
+mpi,14,1,3784,816,2930
+hybrid,1,14,3536,3536,2930
+hybrid,2,7,3557,2072,2930
+hybrid,7,2,3653,1025,2930
+hybrid,14,1,3792,816,2930

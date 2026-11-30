@@ -1,0 +1,5 @@
+results/g42_seq.bin: inertia=4.487153e+07  ARI=nan  sklearn_step_shift=6.24e-02
+results/g42_mpi.bin: inertia=4.487153e+07  ARI=nan  sklearn_step_shift=6.24e-02
+results/g42_hyb.bin: inertia=4.487153e+07  ARI=nan  sklearn_step_shift=6.24e-02
+max |results/g42_mpi.bin - results/g42_seq.bin| = 0.00e+00
+max |results/g42_hyb.bin - results/g42_seq.bin| = 0.00e+00

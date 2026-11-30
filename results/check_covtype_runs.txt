@@ -1,0 +1,18 @@
+$ ./kmeans_seq data/covtype_d54.bin 7 100 1e-4 1 results/cov_seq.bin
+N=581012 D=54 K=7
+iterations : 59
+init time  : 0.1874 s
+loop time  : 23.7540 s
+inertia    : 2.585847e+07
+$ mpirun --oversubscribe --bind-to none -np 4 ./kmeans_mpi data/covtype_d54.bin 7 100 1e-4 1 results/cov_mpi.bin
+N=581012 D=54 K=7  ranks=4
+iterations : 59
+init time  : 0.2911 s
+loop time  : 4.1093 s  (comm 0.1396 s)
+inertia    : 2.585847e+07
+$ env OMP_NUM_THREADS=4 mpirun --oversubscribe --bind-to none -np 2 ./kmeans_hybrid data/covtype_d54.bin 7 100 1e-4 1 results/cov_hyb.bin
+N=581012 D=54 K=7  ranks=2  threads/rank=4
+iterations : 59
+init time  : 0.1525 s
+loop time  : 4.4316 s  (comm 0.3075 s)
+inertia    : 2.585847e+07

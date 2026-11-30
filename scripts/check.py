@@ -9,13 +9,14 @@ cfiles = sys.argv[4:]
 
 N, D = np.fromfile(data, dtype=np.int64, count=2)
 X = np.fromfile(data, dtype=np.float32, offset=16).reshape(N, D)
-true = np.fromfile(labels_file, dtype=np.int32)
+# pass "-" as the labels file for real data without ground-truth labels
+true = None if labels_file == "-" else np.fromfile(labels_file, dtype=np.int32)
 cents = [np.fromfile(f, dtype=np.float32).reshape(K, D) for f in cfiles]
 
 for f, C in zip(cfiles, cents):
     lab, dmin = pairwise_distances_argmin_min(X, C)
     inertia = float(np.sum(dmin.astype(np.float64) ** 2))
-    ari = adjusted_rand_score(true, lab)
+    ari = adjusted_rand_score(true, lab) if true is not None else float("nan")
     km = KMeans(n_clusters=K, init=C, n_init=1, max_iter=1, tol=0,
                 algorithm="lloyd").fit(X)
     shift = float(np.abs(km.cluster_centers_ - C).max())

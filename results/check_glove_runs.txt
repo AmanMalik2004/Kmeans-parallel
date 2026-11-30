@@ -1,0 +1,18 @@
+$ ./kmeans_seq data/glove_300d.bin 16 100 1e-4 1 results/glove_seq.bin
+N=400001 D=300 K=16
+iterations : 100
+init time  : 1.4060 s
+loop time  : 210.5525 s
+inertia    : 1.480229e+07
+$ mpirun --oversubscribe --bind-to none -np 4 ./kmeans_mpi data/glove_300d.bin 16 100 1e-4 1 results/glove_mpi.bin
+N=400001 D=300 K=16  ranks=4
+iterations : 100
+init time  : 2.0040 s
+loop time  : 126.0066 s  (comm 7.2776 s)
+inertia    : 1.480229e+07
+$ env OMP_NUM_THREADS=4 mpirun --oversubscribe --bind-to none -np 2 ./kmeans_hybrid data/glove_300d.bin 16 100 1e-4 1 results/glove_hyb.bin
+N=400001 D=300 K=16  ranks=2  threads/rank=4
+iterations : 100
+init time  : 3.3065 s
+loop time  : 71.1547 s  (comm 5.3335 s)
+inertia    : 1.480229e+07

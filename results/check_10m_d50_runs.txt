@@ -1,0 +1,18 @@
+$ ./kmeans_seq data/blobs_10m_d50.bin 16 10 0 1 results/big_seq.bin
+N=10000000 D=50 K=16
+iterations : 10
+init time  : 0.4779 s
+loop time  : 103.3894 s
+inertia    : 5.000235e+08
+$ mpirun --oversubscribe --bind-to none -np 4 ./kmeans_mpi data/blobs_10m_d50.bin 16 10 0 1 results/big_mpi.bin
+N=10000000 D=50 K=16  ranks=4
+iterations : 10
+init time  : 0.5071 s
+loop time  : 18.1028 s  (comm 0.1905 s)
+inertia    : 5.000235e+08
+$ env OMP_NUM_THREADS=7 mpirun --oversubscribe --bind-to none -np 2 ./kmeans_hybrid data/blobs_10m_d50.bin 16 10 0 1 results/big_hyb.bin
+N=10000000 D=50 K=16  ranks=2  threads/rank=7
+iterations : 10
+init time  : 0.3427 s
+loop time  : 11.8634 s  (comm 0.6052 s)
+inertia    : 5.000235e+08

@@ -1,0 +1,56 @@
+[20:19:21] start cluster
+kn1
+kn2
+kn3
+kn4
+[20:19:31] ping (emulated link)
+PING kn2 (172.19.0.3) 56(84) bytes of data.
+
+--- kn2 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4056ms
+rtt min/avg/max/mdev = 0.304/0.776/1.946/0.599 ms
+qdisc netem 8006: root refcnt 15 limit 1000 delay 99us rate 1Gbit
+[20:19:36] generate 10M x 50 on every node (deterministic, same seed)
+kn1 ad8eea5990680f4ddc5986518039baf5ebfe52a815c0b3f2ec7cb3b9c336ea55
+kn2 ad8eea5990680f4ddc5986518039baf5ebfe52a815c0b3f2ec7cb3b9c336ea55
+kn3 ad8eea5990680f4ddc5986518039baf5ebfe52a815c0b3f2ec7cb3b9c336ea55
+kn4 ad8eea5990680f4ddc5986518039baf5ebfe52a815c0b3f2ec7cb3b9c336ea55
+[20:20:37] scaling over emulated 1 GbE: 1, 2, 4 nodes x 3 cores
+nodes,mode,ranks,threads,loop_s,comm_s,inertia
+1,mpi,3,1,25.8465,0.5544,5.000235e+08
+1,hybrid,1,3,24.0444,0.0001,5.000235e+08
+2,mpi,6,1,18.0091,0.4290,5.000235e+08
+2,hybrid,2,3,16.9989,0.1860,5.000235e+08
+4,mpi,12,1,12.7369,1.2748,5.000235e+08
+4,hybrid,4,3,11.5290,0.4276,5.000235e+08
+[20:27:38] same 4-node runs with the link NOT shaped (container bridge only)
+nodes,mode,ranks,threads,loop_s,comm_s,inertia
+4,mpi,12,1,12.5325,1.0941,5.000235e+08
+4,hybrid,4,3,11.7286,0.2963,5.000235e+08
+[20:29:11] multi-node centroids vs each other (copy out)
+[20:29:12] memory demo: limit each node to 1 GiB, dataset is 2.0 GB
+== 1 node (1 rank x 3 threads), node RAM limit 1 GiB, data 2.0 GB ==
+No nodes are available for this job, either due to a failure to
+allocate nodes to the job, or allocated nodes being marked
+as unavailable (e.g., down, rebooting, or a process attempting
+to be relocated to another node when none are available).
+exit=1
+kn1 OOM-kill count: 0
+
+== 4 nodes (4 ranks x 3 threads), same 1 GiB limit per node ==
+N=10000000 D=50 K=16  ranks=4  threads/rank=3
+iterations : 10
+init time  : 0.3303 s
+loop time  : 14.2086 s  (comm 0.1389 s)
+inertia    : 5.000235e+08
+exit=0
+kn1 peak memory: 3221471232 bytes
+kn2 peak memory: 2266177536 bytes
+kn3 peak memory: 2030116864 bytes
+kn4 peak memory: 2011152384 bytes
+[20:29:38] node info
+3
+Model name:                           Intel(R) Core(TM) Ultra 7 155U
+0-2
+[20:29:38] tear down
+[20:29:41] DONE
