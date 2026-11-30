@@ -1,0 +1,20 @@
+# Generated datasets (regenerate with ./gen_data, see README)
+data/
+raw/
+*.zip
+
+# Compiled binaries (build with make)
+gen_data
+kmeans_seq
+kmeans_mpi
+kmeans_hybrid
+kmeans_diag
+hello
+
+# Centroid outputs from runs
+results/*.bin
+
+# Internal notes / scratch
+GAPS_GUIDE.md
+src/hello.cpp
+__pycache__/
