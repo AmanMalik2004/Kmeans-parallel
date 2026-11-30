@@ -31,14 +31,15 @@ Ubuntu (tested on WSL2), a C compiler, OpenMPI, and Python 3 with NumPy, Matplot
     mpicc -fopenmp -O2 -std=gnu11 src/kmeans_hybrid.c -o kmeans_hybrid -lm
 
 ## Get the data
-The datasets are too big for git, so they are attached to the GitHub release `data-v1`.
-Download all of them (about 8 GB) or only the ones you need, then verify the checksums:
+The datasets (about 10.5 GB) are too big for git. Every synthetic file can be regenerated
+bit-for-bit with `gen_data` (below), and the real ones with `scripts/convert_glove.py` and
+`scripts/convert_covtype.py` from their public sources.
+
+If the repository's Releases page has a `data-v1` release, you can download the files instead
+(all of them, or only some) and verify their checksums:
 
     bash scripts/get_data.sh                          # everything
     bash scripts/get_data.sh glove_300d covtype_d54   # only the real datasets
-
-Every synthetic file can also be regenerated bit-for-bit with `gen_data` (below), and the
-real ones with `scripts/convert_glove.py` and `scripts/convert_covtype.py`.
 
 | File | Points x dims | Source |
 |------|---------------|--------|
@@ -46,9 +47,10 @@ real ones with `scripts/convert_glove.py` and `scripts/convert_covtype.py`.
 | blobs_1m_d50 (Dataset A) | 1M x 50 | synthetic |
 | blobs_500k_d300 (Dataset B) | 500K x 300 | synthetic |
 | blobs_5m_d50, blobs_10m_d50 | 5M / 10M x 50 | synthetic |
-| blobs_1m_d768 | 1M x 768 | synthetic (split into 2 parts on the release) |
+| blobs_1m_d768 | 1M x 768 | synthetic (3 parts on the release) |
 | weak_*_d50 | 100K-1.4M x 50 | synthetic, weak scaling |
 | glove_300d (+ .words) | 400K x 300 | GloVe 6B word embeddings (Stanford NLP, PDDL) |
+| glove42b_300d (+ .words) | 1,917,495 x 300 | GloVe 42B (Common Crawl, PDDL; 2 parts on the release) |
 | covtype_d54 | 581,012 x 54 | UCI Covertype (CC BY 4.0), standardized |
 
 ## Generate data
@@ -62,11 +64,13 @@ Usage: ./gen_data N D K sigma seed out_prefix
     ./gen_data 10000000 50  16 1.0 42 data/blobs_10m_d50
     ./gen_data 1000000  768 16 1.0 42 data/blobs_1m_d768
 
-Real data (needs internet; GloVe is an 862 MB download):
+Real data (needs internet; GloVe 6B is an 862 MB download, GloVe 42B 1.9 GB):
 
     mkdir -p raw
     wget -O raw/glove.6B.zip https://huggingface.co/stanfordnlp/glove/resolve/main/glove.6B.zip
     python3 scripts/convert_glove.py raw/glove.6B.zip data/glove_300d
+    wget -O raw/glove.42B.300d.zip https://huggingface.co/stanfordnlp/glove/resolve/main/glove.42B.300d.zip
+    python3 scripts/convert_glove.py raw/glove.42B.300d.zip data/glove42b_300d
     python3 scripts/convert_covtype.py data/covtype_d54
 
 File format: 16-byte header (int64 N, int64 D) followed by N*D float32 values.
