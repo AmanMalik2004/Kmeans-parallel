@@ -31,12 +31,9 @@ Ubuntu (tested on WSL2), a C compiler, OpenMPI, and Python 3 with NumPy, Matplot
     mpicc -fopenmp -O2 -std=gnu11 src/kmeans_hybrid.c -o kmeans_hybrid -lm
 
 ## Get the data
-The datasets (about 10.5 GB) are too big for git. Every synthetic file can be regenerated
-bit-for-bit with `gen_data` (below), and the real ones with `scripts/convert_glove.py` and
-`scripts/convert_covtype.py` from their public sources.
-
-If the repository's Releases page has a `data-v1` release, you can download the files instead
-(all of them, or only some) and verify their checksums:
+The datasets (about 10.5 GB) are too big for git, so they are attached to the
+[`data-v1` release](https://github.com/AmanMalik2004/Kmeans-parallel/releases/tag/data-v1).
+Download all of them, or only some, and verify their checksums:
 
     bash scripts/get_data.sh                          # everything
     bash scripts/get_data.sh glove_300d covtype_d54   # only the real datasets
@@ -52,6 +49,10 @@ If the repository's Releases page has a `data-v1` release, you can download the 
 | glove_300d (+ .words) | 400K x 300 | GloVe 6B word embeddings (Stanford NLP, PDDL) |
 | glove42b_300d (+ .words) | 1,917,495 x 300 | GloVe 42B (Common Crawl, PDDL; 2 parts on the release) |
 | covtype_d54 | 581,012 x 54 | UCI Covertype (CC BY 4.0), standardized |
+
+You can also rebuild everything yourself: every synthetic file regenerates bit-for-bit with
+`gen_data` (below), and the real ones come from their public sources via
+`scripts/convert_glove.py` and `scripts/convert_covtype.py`.
 
 ## Generate data
 Usage: ./gen_data N D K sigma seed out_prefix
